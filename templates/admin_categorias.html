@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h1>Administração de Categorias</h1>
+
+<p>
+    <a class="btn" href="{{ url_for('nova_categoria') }}">
+        Cadastrar nova categoria
+    </a>
+</p>
+
+<div class="grid">
+
+    {% for categoria in categorias %}
+
+    <article class="card">
+
+        <h3>{{ categoria.nome }}</h3>
+
+        <p>
+            <b>ID:</b>
+            {{ categoria.id }}
+        </p>
+
+        <p>
+            <b>Quantidade de produtos:</b>
+            {{ categoria.produtos|length }}
+        </p>
+
+        <p>
+            <a class="btn"
+               href="{{ url_for('editar_categoria', categoria_id=categoria.id) }}">
+                Editar
+            </a>
+        </p>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+<p>
+    <a class="btn" href="{{ url_for('admin_produtos') }}">
+        Voltar para produtos
+    </a>
+</p>
+
+{% endblock %}

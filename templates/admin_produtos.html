@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h1>Administração de Produtos</h1>
+
+<p>
+    <a class="btn" href="{{ url_for('novo_produto') }}">
+        Cadastrar novo produto
+    </a>
+</p>
+
+<div class="grid">
+    {% for produto in produtos %}
+
+    <article class="card">
+
+        <h3>{{ produto.nome }}</h3>
+
+        <p><b>SKU:</b> {{ produto.sku }}</p>
+
+        <p>
+            <b>Categoria:</b>
+            {{ produto.categoria.nome }}
+        </p>
+
+        <p>
+            <b>Preço:</b>
+            R$ {{ '%.2f'|format(produto.preco) }}
+        </p>
+
+        <p>
+            <b>Estoque:</b>
+            {{ produto.estoque }}
+        </p>
+
+        <p>
+            <b>Status:</b>
+
+            {% if produto.ativo %}
+                Ativo
+            {% else %}
+                Inativo
+            {% endif %}
+        </p>
+
+        <p>
+            <a class="btn"
+               href="{{ url_for('editar_produto', produto_id=produto.id) }}">
+                Editar
+            </a>
+        </p>
+
+        <form method="post"
+              action="{{ url_for('alternar_produto', produto_id=produto.id) }}">
+
+            {% if produto.ativo %}
+                <button class="btn" type="submit">
+                    Desativar
+                </button>
+            {% else %}
+                <button class="btn" type="submit">
+                    Ativar
+                </button>
+            {% endif %}
+
+        </form>
+
+    </article>
+
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+{% if produto %}
+    <h1>Editar Produto</h1>
+{% else %}
+    <h1>Cadastrar Produto</h1>
+{% endif %}
+
+<form method="post">
+
+    <p>
+        <label for="nome">Nome:</label><br>
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            required
+            value="{{ produto.nome if produto else '' }}"
+        >
+    </p>
+
+    <p>
+        <label for="descricao">Descrição:</label><br>
+        <textarea
+            id="descricao"
+            name="descricao"
+            rows="4"
+        >{{ produto.descricao if produto and produto.descricao else '' }}</textarea>
+    </p>
+
+    <p>
+        <label for="sku">SKU:</label><br>
+        <input
+            type="text"
+            id="sku"
+            name="sku"
+            required
+            value="{{ produto.sku if produto else '' }}"
+        >
+    </p>
+
+    <p>
+        <label for="preco">Preço:</label><br>
+        <input
+            type="number"
+            id="preco"
+            name="preco"
+            step="0.01"
+            min="0"
+            required
+            value="{{ produto.preco if produto else '' }}"
+        >
+    </p>
+
+    <p>
+        <label for="estoque">Estoque:</label><br>
+        <input
+            type="number"
+            id="estoque"
+            name="estoque"
+            min="0"
+            required
+            value="{{ produto.estoque if produto else '' }}"
+        >
+    </p>
+
+    <p>
+        <label for="categoria_id">Categoria:</label><br>
+
+        <select
+            id="categoria_id"
+            name="categoria_id"
+            required
+        >
+
+            {% for categoria in categorias %}
+
+                <option
+                    value="{{ categoria.id }}"
+                    {% if produto and produto.categoria_id == categoria.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ categoria.nome }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+    </p>
+
+    <button class="btn" type="submit">
+        {% if produto %}
+            Salvar alterações
+        {% else %}
+            Cadastrar produto
+        {% endif %}
+    </button>
+
+    <a class="btn" href="{{ url_for('admin_produtos') }}">
+        Voltar
+    </a>
+
+</form>
+
+{% endblock %}

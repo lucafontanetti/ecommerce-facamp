@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+{% if categoria %}
+    <h1>Editar Categoria</h1>
+{% else %}
+    <h1>Cadastrar Categoria</h1>
+{% endif %}
+
+<form method="post">
+
+    <p>
+        <label for="nome">Nome da categoria:</label><br>
+
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            required
+            value="{{ categoria.nome if categoria else '' }}"
+        >
+    </p>
+
+    <button class="btn" type="submit">
+        {% if categoria %}
+            Salvar alterações
+        {% else %}
+            Cadastrar categoria
+        {% endif %}
+    </button>
+
+    <a class="btn" href="{{ url_for('admin_categorias') }}">
+        Voltar
+    </a>
+
+</form>
+
+{% endblock %}
